@@ -1,0 +1,7 @@
+- Thiết kế ERD: file ERD
+- Thiết lập các Site: Vận hành 3 instance trên SSMS (DESKTOP-FOLK8QA, NODE_BAC, NODE_NAM) và bật SQL Server Browser
+Phân mảnh dữ lệu: Phân mảnh ngang theo MaVung (10.000 bản ghi: BAC 3.334, TRUNG 3.333, NAM 3.333) và hợp nhất bằng vw_BatDongSan_ToanQuoc (UNION ALL).
+- Phân bổ dữ liệu: Khởi tạo DB/bảng và di trú dữ liệu sang BDS_MienBac (NODE_BAC), BDS_MienNam (NODE_NAM), giữ BDS_MienTrung / BDS_TrungTam ở node trung tâm
+- Nhân bản dữ liệu: Có thiết kế Sync_Audit_Log và thủ tục đồng bộ gia tăng usp_DongBo_PhanManh_Tu_TrungTam; cần chạy thực tế và lưu log minh chứng
+- Kết nối các máy chủ: Tạo và kiểm tra thành công LINK_NODE_BAC và LINK_NODE_NAM qua Linked Server
+Phân quyền và bảo mật: RBAC (db_bds_reader, db_bds_editor) và rà soát sp_helplinkedsrvlogin; cần chạy kiểm thử quyền/từ chối truy cập
